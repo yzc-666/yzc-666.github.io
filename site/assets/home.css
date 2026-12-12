@@ -1,12 +1,32 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("./fonts/cormorant-garamond.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("./fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ma Shan Zheng";
+  src: url("./fonts/ma-shan-zheng.woff2") format("woff2");
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
-  --ink: #1d2725;
-  --muted: #4a5a57;
-  --accent: #245e52;
-  --line: #d9e3df;
-  --surface: #f2f7f4;
-  --serif: "Instrument Serif", Georgia, serif;
-  --sans: Inter, system-ui, sans-serif;
+  --ink: #162f28;
+  --body: #35443e;
+  --pine: #245e50;
+  --seal: #ad482f;
+  --rule: #cbd3c8;
+  --paper: #faf9f3;
+  --serif: "Cormorant Garamond", Georgia, serif;
 }
 
 * {
@@ -14,41 +34,49 @@
 }
 
 body {
+  background: var(--paper) url("./img/paper.webp") repeat;
+  background-size: 7.5rem;
+  color: var(--body);
+  font: 400 1rem/1.75 Inter, system-ui, sans-serif;
+}
+
+body, h1, h2, h3, p, ul, figure, blockquote {
   margin: 0;
-  background: #fff;
-  color: var(--ink);
-  font: 400 1rem/1.7 var(--sans);
 }
 
 a {
-  color: var(--accent);
+  color: var(--pine);
   text-underline-offset: 0.2em;
+  text-decoration-color: #91a99a;
+  text-decoration-thickness: 1px;
 }
 
 a:hover {
-  text-decoration-thickness: 2px;
+  color: var(--seal);
+  text-decoration-color: currentColor;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--pine);
   outline-offset: 4px;
 }
 
-h1, h2, h3, p {
-  margin: 0;
+::selection {
+  color: var(--ink);
+  background: #d2e4d6;
 }
 
 .wrap {
-  width: min(59rem, calc(100% - 3rem));
+  width: min(70rem, 86%);
   margin-inline: auto;
 }
 
 .skip-link {
   position: fixed;
-  z-index: 1;
+  z-index: 2;
   inset: 0 auto auto 1rem;
   padding: 0.5rem 0.75rem;
-  background: #fff;
+  background: var(--paper);
   transform: translateY(-150%);
 }
 
@@ -56,155 +84,444 @@ h1, h2, h3, p {
   transform: translateY(0.5rem);
 }
 
-.site-header {
-  border-bottom: 1px solid var(--line);
-}
-
-.header-inner, .site-header nav, .profile-links {
+.site-header, .signature, nav, .profile-links, .profile-links a, footer {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  column-gap: 1.4rem;
 }
 
-.header-inner {
-  min-height: 4.25rem;
+.site-header {
   justify-content: space-between;
-  row-gap: 0.25rem;
-  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  min-height: 5.75rem;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding-block: 1rem;
 }
 
-.site-header a {
+.site-header a, .profile-links a, footer a {
   text-decoration: none;
 }
 
-.site-header a:hover {
-  text-decoration: underline;
+.signature {
+  gap: 0.75rem;
+  font: 500 1.65rem/1.1 var(--serif);
 }
 
-.site-name {
+nav {
+  gap: 2.5rem;
+}
+
+nav a, .signature {
   color: var(--ink);
-  font-weight: 600;
 }
 
-.site-header nav, .profile-links {
-  font-size: 0.9rem;
+nav, .profile-links, footer a {
+  font-size: 0.9375rem;
   font-weight: 500;
+}
+
+nav a {
+  position: relative;
+  padding-block: 0.5rem;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.35rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+}
+
+nav a:hover::after,
+body:not(:has(#research:target)) nav [href="#about"]::after,
+body:has(#research:target) nav [href="#research"]::after {
+  transform: scaleX(1);
 }
 
 .profile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 11.5rem);
   align-items: center;
-  gap: 3rem;
-  padding-block: 4.5rem;
+  min-height: clamp(30rem, 39vw, 38rem);
+  padding-block: 3.25rem;
+}
+
+/* Keep the painted river and poem aligned as one composition. */
+.landscape {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: clamp(44rem, 75%, 72rem);
+  aspect-ratio: 1080 / 560;
+  transform: translate(-33.333%, -50%);
+}
+
+.landscape img {
+  display: block;
+  width: 146.296%;
+  height: auto;
+  mask-image: linear-gradient(to right, transparent 15%, black 23%, black 92%, transparent);
+}
+
+.verse {
+  position: absolute;
+  inset: 12% auto auto 41%;
+  color: #273d35;
+  font: 400 1.375rem/1.55 "Ma Shan Zheng", "Kaiti SC", KaiTi, serif;
+  writing-mode: vertical-rl;
+}
+
+.verse p + p {
+  margin-block-start: 0.1em;
+  margin-inline-start: 0.9em;
+}
+
+.verse cite {
+  position: absolute;
+  white-space: nowrap;
+  top: 104%;
+  left: 0.4rem;
+  padding: 0.2em 0.09em;
+  color: var(--paper);
+  background: var(--seal);
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.24;
+  border-radius: 2px 3px;
+  transform: rotate(2deg);
+}
+
+.intro {
+  max-width: min(29.5rem, 47%);
+  font-size: 1.0625rem;
+  line-height: 1.76;
+}
+
+h1, h2, h3 {
+  color: var(--ink);
+  font: 500 2.65rem/1.1 var(--serif);
 }
 
 h1 {
-  font: 400 4.5rem/1 var(--serif);
+  font-size: 5.75rem;
+  line-height: 1.04;
 }
 
 .affiliation {
-  margin-top: 0.65rem;
-  color: var(--accent);
+  margin-block: 0.6rem 1.55rem;
+  font-size: 1.0625rem;
   font-weight: 500;
+  color: var(--pine);
+  text-wrap: balance;
 }
 
-.bio {
-  max-width: 38rem;
-  margin-top: 1.15rem;
-  color: var(--muted);
+.affiliation span {
+  margin-inline: 0.25em;
+}
+
+strong {
+  color: var(--pine);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.intro p + p {
+  margin-top: 1rem;
 }
 
 .profile-links {
-  row-gap: 0.25rem;
-  margin: 1.2rem 0 0;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.8rem;
+  margin-top: 1.45rem;
   padding: 0;
   list-style: none;
 }
 
-.portrait {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
+.profile-links a {
+  gap: 0.44rem;
+  min-height: 2.6rem;
+}
+
+.profile-links span {
+  font-size: 0.875rem;
 }
 
 .research {
-  padding-block: 3rem 3.25rem;
-  background: var(--surface);
-  border-block: 1px solid var(--line);
+  padding-block: 2.65rem 4.5rem;
 }
 
 h2 {
-  color: var(--accent);
-  font-size: 0.9rem;
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 1.85rem;
 }
 
-.research-question {
-  max-width: 42rem;
-  margin-top: 0.5rem;
-  font: 400 2.75rem/1.15 var(--serif);
-  text-wrap: balance;
+h2::after {
+  content: "";
+  height: 1px;
+  background: var(--rule);
+  flex: 1;
 }
 
-.research-directions {
+.directions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem 3rem;
-  margin-top: 2rem;
+  margin-top: 2.35rem;
 }
 
-.research-directions > div {
-  padding-top: 1rem;
-  border-top: 1px solid #a3bab1;
+.directions > div:first-child {
+  padding-right: 9%;
+}
+
+.directions > div + div {
+  padding-left: 9%;
+  border-left: 1px solid var(--rule);
 }
 
 h3 {
-  font-size: 1.1rem;
-  font-weight: 600;
+  color: var(--pine);
+  font-size: 1.875rem;
+  margin-bottom: 0.85rem;
 }
 
-.research-directions p {
-  margin-top: 0.35rem;
-  color: var(--muted);
+footer {
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--rule);
+  padding-block: 2.6rem;
 }
 
-.site-footer {
-  padding-block: 1.5rem;
-  color: var(--muted);
-  font-size: 0.85rem;
+figure blockquote {
+  color: var(--pine);
+  font: 500 1.45rem/1.25 var(--serif);
 }
 
-@media (max-width: 42rem) {
-  .profile {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-    padding-block: 2rem 2.5rem;
-  }
+figcaption {
+  margin-top: 0.65rem;
+  font-size: 0.8125rem;
+}
 
-  .portrait {
-    grid-row: 1;
-    width: 7rem;
+footer a span {
+  margin-left: 0.3rem;
+}
+
+.error {
+  padding-block: 6rem;
+}
+
+.error h1 {
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 70rem) {
+  .wrap {
+    width: 89%;
   }
 
   h1 {
-    font-size: 3.6rem;
+    font-size: 4.875rem;
+  }
+
+  .intro, .affiliation {
+    font-size: 1rem;
+  }
+
+  .verse {
+    font-size: 1.125rem;
+  }
+
+  .verse cite {
+    font-size: 0.6875rem;
+    left: 0.32rem;
+  }
+}
+
+@media (max-width: 50rem) {
+  .wrap {
+    width: min(36rem, 88%);
+  }
+
+  .site-header {
+    min-height: 4.5rem;
+  }
+
+  .signature {
+    font-size: 1.4rem;
+    gap: 0.35rem;
+  }
+
+  .signature img {
+    width: 2.5rem;
+    height: auto;
+  }
+
+  nav {
+    gap: 1.4rem;
+    font-size: 0.875rem;
+  }
+
+  .profile {
+    padding-block: 2.65rem 0;
+  }
+
+  .intro {
+    max-width: none;
+  }
+
+  .landscape {
+    position: relative;
+    grid-row: 2;
+    width: 100%;
+    aspect-ratio: 810 / 560;
+    inset: auto;
+    transform: none;
+  }
+
+  .landscape img {
+    width: 100%;
+    mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+  }
+
+  .verse {
+    inset: 9% auto auto 10%;
+    font-size: 1.25rem;
+  }
+
+  .directions {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    margin-top: 1.65rem;
+  }
+
+  .directions > div:first-child {
+    padding: 0;
+  }
+
+  .directions > div + div {
+    border: 0;
+    padding: 0;
   }
 
   .research {
     padding-block: 2rem 2.5rem;
   }
+}
 
-  .research-question {
-    font-size: 2.1rem;
+@media (max-width: 34rem) {
+  .signature {
+    font-size: 0;
+    gap: 0;
   }
 
-  .research-directions {
-    grid-template-columns: minmax(0, 1fr);
+  nav {
     gap: 1.1rem;
-    margin-top: 1.5rem;
+  }
+
+  h1 {
+    font-size: 4rem;
+  }
+
+  .affiliation {
+    margin-block: 0.55rem 1.1rem;
+    font-size: 0.9375rem;
+  }
+
+  .intro {
+    line-height: 1.65;
+  }
+
+  .profile-links {
+    font-size: 0.875rem;
+    margin-top: 1rem;
+    column-gap: 1.4rem;
+  }
+
+  .verse {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    top: 6%;
+  }
+
+  .verse cite {
+    font-size: 0.625rem;
+    left: 0.2rem;
+  }
+
+  h2 {
+    font-size: 2.15rem;
+    gap: 1rem;
+  }
+
+  h3 {
+    font-size: 1.6875rem;
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  nav {
+    gap: 0.8rem;
+    font-size: 0.8125rem;
+  }
+
+  .affiliation span {
+    display: block;
+    height: 0;
+    overflow: hidden;
+  }
+
+  .verse {
+    font-size: 0.8125rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  figure blockquote {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 50rem) and (max-height: 47rem) {
+  .profile {
+    padding-top: 1.5rem;
+  }
+
+  .research {
+    padding-top: 1rem;
+  }
+
+  .intro, .affiliation {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .intro p + p, .profile-links {
+    margin-top: 0.7rem;
+  }
+
+  .affiliation {
+    margin-block: 0.35rem 0.8rem;
+  }
+
+  .landscape {
+    margin-top: -0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  nav a::after {
+    transition: transform 200ms ease;
   }
 }

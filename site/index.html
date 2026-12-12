@@ -3,65 +3,101 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Zichao Yu</title>
-    <meta name="description" content="Zichao Yu is a PhD student at the University of Hong Kong interested in mechanistic interpretability and large language model post-training.">
+    <title>Zichao Yu | The University of Hong Kong</title>
+    <meta name="description" content="Zichao Yu is a PhD student at the University of Hong Kong studying mechanistic interpretability and post-training for large language models.">
     <link rel="canonical" href="https://yzc-666.github.io/">
     <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=Inter:wght@400;500;600&amp;display=swap">
     <link rel="stylesheet" href="./assets/home.css">
   </head>
-  <body>
+  <body id="about">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="site-name" href="./index.html">Zichao Yu</a>
-        <nav aria-label="Main">
-          <a href="#research">Research</a>
-          <a href="https://scholar.google.com/citations?user=PgNtTBEAAAAJ">Publications <span aria-hidden="true">&#8599;</span></a>
-        </nav>
-      </div>
+    <header class="wrap site-header">
+      <a class="signature" href="#about" aria-label="Zichao Yu, home">
+        <img src="./assets/img/favicon.svg" alt="" width="48" height="42">
+        Zichao Yu
+      </a>
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="https://scholar.google.com/citations?user=PgNtTBEAAAAJ">
+          Publications <span aria-hidden="true">&#8599;</span>
+        </a>
+      </nav>
     </header>
 
     <main id="main">
-      <section class="wrap profile" aria-labelledby="name">
-        <div>
-          <h1 id="name">Zichao Yu</h1>
-          <p class="affiliation">PhD Student, The University of Hong Kong</p>
-          <p class="bio">
-            I am a PhD student in the <a href="https://www.cds.hku.hk/">School of Computing and Data Science</a>,
-            advised by <a href="https://difanzou.github.io/">Prof. Difan Zou</a>.
-            I am interested in mechanistic interpretability and post-training for large language models.
-          </p>
-          <ul class="profile-links" aria-label="Academic profiles">
-            <li><a href="https://scholar.google.com/citations?user=PgNtTBEAAAAJ">Google Scholar <span aria-hidden="true">&#8599;</span></a></li>
-            <li><a href="https://github.com/yzc-666">GitHub <span aria-hidden="true">&#8599;</span></a></li>
-          </ul>
+      <section class="profile" aria-labelledby="name">
+        <div class="landscape">
+          <picture>
+            <source media="(max-width: 50rem)" srcset="./assets/img/mountains.webp">
+            <img src="./assets/img/landscape.webp" width="3160" height="1120" fetchpriority="high" alt="">
+          </picture>
+          <blockquote lang="zh-Hans" class="verse" title="王维《终南别业》">
+            <p>行到水穷处</p>
+            <p>坐看云起时</p>
+            <cite>王维</cite>
+          </blockquote>
         </div>
-        <img class="portrait" src="./assets/img/prof_pic.jpg" width="400" height="400" alt="Zichao Yu">
+
+        <div class="wrap">
+          <div class="intro">
+            <h1 id="name">Zichao Yu</h1>
+            <p class="affiliation">PhD Student <span aria-hidden="true">&middot;</span> The University of Hong&nbsp;Kong</p>
+            <p>
+              I use <strong>mechanistic interpretability</strong> to study how <strong>post-training</strong>
+              changes the circuits that support reasoning in large language models.
+            </p>
+            <p>
+              I&rsquo;m advised by <a href="https://difanzou.github.io/">Prof. Difan Zou</a> in the
+              <a href="https://www.cds.hku.hk/">School of Computing and Data Science</a>.
+            </p>
+            <ul class="profile-links" aria-label="Academic profiles">
+              <li>
+                <a href="https://scholar.google.com/citations?user=PgNtTBEAAAAJ">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
+                    <path d="M12 0 0 9.5l4.8 3.95A7.9 7.9 0 0 1 12 8.63a7.9 7.9 0 0 1 7.2 4.82L24 9.5Z"/>
+                    <circle cx="12" cy="17" r="7"/>
+                  </svg>
+                  Google Scholar <span aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/yzc-666">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M12 .3a12 12 0 0 0-3.79 23.38c.6.11.82-.26.82-.58v-2.24c-3.34.72-4.04-1.42-4.04-1.42-.55-1.38-1.34-1.75-1.34-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.66 1.65.25 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .3Z"/>
+                  </svg>
+                  GitHub <span aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
       </section>
 
-      <section class="research" id="research" aria-labelledby="research-title">
-        <div class="wrap">
-          <h2 id="research-title">Research Interests</h2>
-          <p class="research-question">What changes inside language models during post-training?</p>
-          <div class="research-directions">
-            <div>
-              <h3>Mechanistic Interpretability</h3>
-              <p>I want to understand how internal representations and circuits give rise to model behavior, and how those mechanisms change across training checkpoints.</p>
-            </div>
-            <div>
-              <h3>Post-Training</h3>
-              <p>I am interested in how on-policy distillation and reinforcement learning shape the capabilities and reasoning behavior of pretrained language models.</p>
-            </div>
+      <section class="wrap research" id="research" aria-labelledby="research-title">
+        <h2 id="research-title">Research Interests</h2>
+        <div class="directions">
+          <div>
+            <h3>Mechanistic Interpretability</h3>
+            <p>Which circuits give rise to a model&rsquo;s behavior? I&rsquo;m interested in tracing how those circuits and the representations they use evolve across training checkpoints.</p>
+          </div>
+          <div>
+            <h3>Post-Training</h3>
+            <p>I study how reinforcement learning and on-policy distillation shape reasoning. When do these methods teach a model new skills, and when do they draw on skills it already has?</p>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="wrap site-footer">
-      <p>Zichao Yu <span aria-hidden="true">&middot;</span> The University of Hong Kong</p>
+    <footer class="wrap">
+      <figure>
+        <blockquote>
+          I walk to where the stream ends.<br>
+          I sit and watch the clouds rise.
+        </blockquote>
+        <figcaption>Wang Wei, <cite>My Retreat at Mount Zhongnan</cite></figcaption>
+      </figure>
+      <a href="#about">Back to top <span aria-hidden="true">&uarr;</span></a>
     </footer>
   </body>
 </html>

@@ -12,12 +12,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Ma Shan Zheng";
-  src: url("./fonts/ma-shan-zheng.woff2") format("woff2");
-  font-display: swap;
-}
-
 :root {
   color-scheme: light;
   --ink: #162f28;
@@ -40,7 +34,7 @@ body {
   font: 400 1rem/1.75 Inter, system-ui, sans-serif;
 }
 
-body, h1, h2, h3, p, ul, figure, blockquote {
+body, h1, h2, h3, p, ul {
   margin: 0;
 }
 
@@ -150,7 +144,6 @@ body:has(#research:target) nav [href="#research"]::after {
   padding-block: 3.25rem;
 }
 
-/* Keep the painted river and poem aligned as one composition. */
 .landscape {
   position: absolute;
   z-index: -1;
@@ -166,34 +159,6 @@ body:has(#research:target) nav [href="#research"]::after {
   width: 146.296%;
   height: auto;
   mask-image: linear-gradient(to right, transparent 15%, black 23%, black 92%, transparent);
-}
-
-.verse {
-  position: absolute;
-  inset: 12% auto auto 41%;
-  color: #273d35;
-  font: 400 1.375rem/1.55 "Ma Shan Zheng", "Kaiti SC", KaiTi, serif;
-  writing-mode: vertical-rl;
-}
-
-.verse p + p {
-  margin-block-start: 0.1em;
-  margin-inline-start: 0.9em;
-}
-
-.verse cite {
-  position: absolute;
-  white-space: nowrap;
-  top: 104%;
-  left: 0.4rem;
-  padding: 0.2em 0.09em;
-  color: var(--paper);
-  background: var(--seal);
-  font: inherit;
-  font-size: 0.8rem;
-  line-height: 1.24;
-  border-radius: 2px 3px;
-  transform: rotate(2deg);
 }
 
 .intro {
@@ -290,21 +255,9 @@ h3 {
 }
 
 footer {
-  justify-content: space-between;
-  gap: 1.5rem;
-  flex-wrap: wrap;
+  justify-content: flex-end;
   border-top: 1px solid var(--rule);
-  padding-block: 2.6rem;
-}
-
-figure blockquote {
-  color: var(--pine);
-  font: 500 1.45rem/1.25 var(--serif);
-}
-
-figcaption {
-  margin-top: 0.65rem;
-  font-size: 0.8125rem;
+  padding-block: 1.5rem;
 }
 
 footer a span {
@@ -332,14 +285,6 @@ footer a span {
     font-size: 1rem;
   }
 
-  .verse {
-    font-size: 1.125rem;
-  }
-
-  .verse cite {
-    font-size: 0.6875rem;
-    left: 0.32rem;
-  }
 }
 
 @media (max-width: 50rem) {
@@ -386,11 +331,6 @@ footer a span {
   .landscape img {
     width: 100%;
     mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
-  }
-
-  .verse {
-    inset: 9% auto auto 10%;
-    font-size: 1.25rem;
   }
 
   .directions {
@@ -442,17 +382,6 @@ footer a span {
     column-gap: 1.4rem;
   }
 
-  .verse {
-    font-size: 0.9375rem;
-    line-height: 1.4;
-    top: 6%;
-  }
-
-  .verse cite {
-    font-size: 0.625rem;
-    left: 0.2rem;
-  }
-
   h2 {
     font-size: 2.15rem;
     gap: 1rem;
@@ -476,17 +405,10 @@ footer a span {
     overflow: hidden;
   }
 
-  .verse {
-    font-size: 0.8125rem;
-  }
-
   h3 {
     font-size: 1.5rem;
   }
 
-  figure blockquote {
-    font-size: 1.25rem;
-  }
 }
 
 @media (max-width: 50rem) and (max-height: 47rem) {

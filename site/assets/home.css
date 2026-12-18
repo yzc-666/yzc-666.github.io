@@ -220,6 +220,33 @@ strong {
   padding-block: 2.65rem 4.5rem;
 }
 
+.news {
+  padding-block: 2.65rem 1rem;
+}
+
+.news-entry {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 2.35rem;
+}
+
+.news-entry time {
+  padding-top: 0.1rem;
+  color: var(--pine);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.news-content ul {
+  margin-top: 0.6rem;
+  padding-left: 1.25rem;
+}
+
+.news-content li + li {
+  margin-top: 0.35rem;
+}
+
 h2 {
   display: flex;
   align-items: center;
@@ -350,6 +377,16 @@ footer a span {
 
   .research {
     padding-block: 2rem 2.5rem;
+  }
+
+  .news {
+    padding-block: 2rem 0.5rem;
+  }
+
+  .news-entry {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+    margin-top: 1.65rem;
   }
 }
 

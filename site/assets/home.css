@@ -247,6 +247,53 @@ strong {
   margin-top: 0.35rem;
 }
 
+.publications {
+  padding-block: 2.65rem 4.5rem;
+}
+
+.publication-list {
+  display: grid;
+  gap: 1.35rem;
+  margin: 2.35rem 0 0;
+  padding-left: 1.35rem;
+}
+
+.publication-list li {
+  padding-left: 0.35rem;
+}
+
+.publication-authors,
+.publication-venue {
+  font-size: 0.9375rem;
+}
+
+.publication-authors {
+  color: var(--body);
+}
+
+.publication-title {
+  margin-top: 0.15rem;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+
+.publication-title a {
+  text-decoration-thickness: 1px;
+}
+
+.publication-venue {
+  margin-top: 0.2rem;
+  color: var(--pine);
+  font-style: italic;
+}
+
+.publication-note {
+  margin-top: 1rem;
+  color: var(--body);
+  font-size: 0.875rem;
+}
+
 h2 {
   display: flex;
   align-items: center;
@@ -387,6 +434,19 @@ footer a span {
     grid-template-columns: 1fr;
     gap: 0.25rem;
     margin-top: 1.65rem;
+  }
+
+  .publications {
+    padding-block: 2rem 2.5rem;
+  }
+
+  .publication-list {
+    margin-top: 1.65rem;
+    gap: 1.15rem;
+  }
+
+  .publication-title {
+    font-size: 1.3rem;
   }
 }
 

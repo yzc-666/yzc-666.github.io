@@ -2,16 +2,16 @@
 
 Personal homepage of **Zichao Yu**, PhD student at the University of Hong Kong. The site covers mechanistic interpretability and large language model post-training.
 
-The layout follows the classic [jemdoc](http://jemdoc.jaboc.net/) academic style: a menu on the left and plain HTML pages on the right.
+The static pages follow [Yifei Wang’s academic homepage](https://github.com/YiifeiWang/YiifeiWang.github.io) and the [jemdoc](http://jemdoc.jaboc.net/) style.
 
 ## Where things live
 
-- `site/index.html` holds the bio, research interests, selected publications and contact links.
-- `site/news.html` holds the news entries, newest first.
-- `site/publications.html` holds the full publication list, grouped by year.
-- `site/jemdoc.css` holds all styles. Link badges use `<a class="badge arxiv|pdf|code|website|...">`.
-- `site/assets/img/prof_pic.jpg` is the photo.
+- `index.html` holds the profile, research interests, selected publications and contact links.
+- `news.html` holds the news entries, newest first.
+- `publications_topic.html` groups papers by research topic.
+- `publications_date.html` lists papers in reverse chronological order within each publication type.
+- `jemdoc.css` holds the styles. The profile image is in `assets/img/prof_pic.jpg`.
 
-The menu is repeated in each page. If you add a page, add it to the menu in every page.
+When adding a paper, update both publication lists and the homepage if it is a selected paper. The four pages share the same sidebar markup. The old `publications.html` and `site/` URLs forward to the new locations.
 
-Open `site/index.html` in a browser for a local preview. GitHub Pages publishes the contents of `site/` through `.github/workflows/deploy.yml` on pushes to `main`. The workflow can also be run manually from the Actions tab.
+Open `index.html` in a browser to preview the site. GitHub Pages serves the root of `main` on push. The empty `.nojekyll` file keeps the HTML static. The workflow in `.github/workflows/deploy.yml` is a manual fallback.

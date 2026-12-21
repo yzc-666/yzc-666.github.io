@@ -1,10 +1,9 @@
 name: Deploy to GitHub Pages
 
-# Publishes the static site through GitHub Pages (source: GitHub Actions).
+# Pages already publishes the root of main on push. Keep a manual fallback
+# that packages the same site without racing the branch deployment.
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -24,7 +23,7 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: .
 
   deploy:
     environment:

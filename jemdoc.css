@@ -431,7 +431,7 @@ a.badge {
 
 a.badge:hover {
 	border-bottom: none;
-	opacity: 0.85;
+	text-decoration: underline;
 }
 
 a.badge.pdf {
@@ -439,7 +439,7 @@ a.badge.pdf {
 }
 
 a.badge.arxiv {
-	background: #c75c6b;
+	background: #ac4555;
 }
 
 a.badge.code {
@@ -455,17 +455,81 @@ a.badge.talk {
 }
 
 a.badge.website {
-	background: #8c8c8c;
-}
-
-/* Site additions */
-table.imgtable img.avatar {
-	width: 220px;
-	height: auto;
-	border-radius: 4px;
+	background: #676767;
 }
 
 p.note {
 	color: #666666;
 	font-size: 90%;
+}
+
+/* Keep the profile square at both jemdoc image sizes. */
+table.imgtable img.avatar {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+#tlayout {
+	width: 100%;
+}
+
+#layout-menu {
+	width: 1%;
+}
+
+a:focus-visible {
+	outline: 2px solid #224b8d;
+	outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+	#layout-menu {
+		width: auto;
+		padding: 0.5em 12px;
+	}
+
+	#layout-menu .menu-category {
+		display: inline;
+		margin: 0;
+		border: 0;
+	}
+
+	#layout-menu .menu-group {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 0.85em;
+	}
+
+	#layout-menu .menu-item, #layout-menu .menu-item a {
+		margin: 0;
+	}
+
+	#layout-menu .menu-item a {
+		display: inline-block;
+		padding-block: 0.25em;
+	}
+
+	.imgtable td {
+		padding-inline: 0;
+	}
+
+	.imgtable p {
+		margin-top: 0.6em;
+	}
+
+	main ul {
+		padding-left: 1.3em;
+	}
+}
+
+@media (max-width: 390px) {
+	#layout-menu .sort-prefix {
+		display: none;
+	}
+
+	h1 {
+		text-wrap: balance;
+	}
 }

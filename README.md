@@ -11,6 +11,7 @@ The static pages follow [Yifei Wang’s academic homepage](https://github.com/Yi
 - `publications_topic.html` groups papers by research topic.
 - `publications_date.html` lists papers in reverse chronological order within each publication type.
 - `jemdoc.css` holds the styles.
+- `assets/img/mountain-lake.jpg` is a square crop of [this landscape on Unsplash](https://images.unsplash.com/photo-1470770841072-f978cf4d019e) ([Unsplash License](https://unsplash.com/license)).
 
 When adding a paper, update both publication lists and the homepage if it is a selected paper. The four pages share the same sidebar markup. The old `publications.html` and `site/` URLs forward to the new locations.
 

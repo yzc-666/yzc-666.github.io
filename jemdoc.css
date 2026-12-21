@@ -364,11 +364,6 @@ img {
 	border: none;
 }
 
-table.imgtable, table.imgtable td {
-	border: none;
-	text-align: left;
-}
-
 /* Small screens: stack the menu above the content. */
 @media (max-width: 700px) {
 	table#tlayout, table#tlayout tbody, table#tlayout tr, table#tlayout td {
@@ -389,13 +384,6 @@ table.imgtable, table.imgtable td {
 	#layout-content {
 		padding-left: 12px;
 		padding-right: 12px;
-	}
-	table.imgtable, table.imgtable tbody, table.imgtable tr, table.imgtable td {
-		display: block;
-	}
-	table.imgtable img {
-		width: 200px;
-		height: auto;
 	}
 }
 
@@ -463,13 +451,6 @@ p.note {
 	font-size: 90%;
 }
 
-/* Keep the profile square at both jemdoc image sizes. */
-table.imgtable img.avatar {
-	display: block;
-	max-width: 100%;
-	height: auto;
-}
-
 #tlayout {
 	width: 100%;
 }
@@ -511,14 +492,6 @@ a:focus-visible {
 		padding-block: 0.25em;
 	}
 
-	.imgtable td {
-		padding-inline: 0;
-	}
-
-	.imgtable p {
-		margin-top: 0.6em;
-	}
-
 	main ul {
 		padding-left: 1.3em;
 	}
@@ -531,5 +504,99 @@ a:focus-visible {
 
 	h1 {
 		text-wrap: balance;
+	}
+}
+
+/* Text-only homepage. */
+.home #layout-content main, .home #layout-content #footer {
+	max-width: 65rem;
+}
+
+.home div#toptitle {
+	margin-bottom: 1.1rem;
+	padding-bottom: 0.5em;
+}
+
+.home #layout-content div#toptitle h1 {
+	font-size: 1.9rem;
+	line-height: 1.25;
+	margin-top: 0.6em;
+}
+
+.home #toptitle h1 span {
+	font-size: 0.72em;
+	font-weight: 500;
+	white-space: nowrap;
+	letter-spacing: 0.02em;
+}
+
+.profile-text p {
+	line-height: 1.48;
+	margin: 0.2em 0;
+}
+
+.profile-text .contact-links {
+	display: flex;
+	gap: 0.15em 0;
+	flex-wrap: wrap;
+	align-items: baseline;
+	margin-top: 0.46em;
+}
+
+.contact-links a {
+	white-space: nowrap;
+}
+
+.contact-links a + a::before {
+	content: '·';
+	color: #727b8a;
+	padding: 0 0.65em;
+	display: inline-block;
+}
+
+.contact-links a:hover {
+	border: 0;
+	text-decoration: underline;
+}
+
+.home main > p, .home div.pub {
+	line-height: 1.5;
+}
+
+.home main > h2 {
+	margin-bottom: 0.55em;
+}
+
+.home div.pub {
+	margin-bottom: 1.0em;
+}
+
+.home div#footer {
+	color: #666;
+	margin-top: 2.3rem;
+	padding-top: 0.7em;
+}
+
+@media (max-width: 700px) {
+	.home #layout-content div#toptitle h1 {
+		font-size: 1.68rem;
+	}
+
+	.profile-text .institution {
+		display: block;
+	}
+
+	.profile-text .institution-sep {
+		display: none;
+	}
+}
+
+@media (max-width: 510px) {
+	.contact-links a:first-child {
+		flex-basis: 100%;
+	}
+
+	.contact-links a:nth-child(2)::before {
+		display: none;
 	}
 }

@@ -10,7 +10,7 @@ The static pages follow [Yifei Wang’s academic homepage](https://github.com/Yi
 - `news.html` holds the news entries, newest first.
 - `publications_topic.html` groups papers by research topic.
 - `publications_date.html` lists papers in reverse chronological order within each publication type.
-- `jemdoc.css` holds the styles. The profile image is in `assets/img/prof_pic.jpg`.
+- `jemdoc.css` holds the styles.
 
 When adding a paper, update both publication lists and the homepage if it is a selected paper. The four pages share the same sidebar markup. The old `publications.html` and `site/` URLs forward to the new locations.
 
